@@ -45,4 +45,4 @@ Local `npm test` runs `node scripts/validate.mjs`. The validator passed for all 
 
 ### Limits
 
-Remote CI has not been run for this release. Local document checks do not render diagrams, exercise live systems or establish performance gains. The examples use synthetic inputs.
+The GitHub Actions `Document checks` workflow passed on `ubuntu-latest` with Node 22 for both the push to `main` and the push of the `v1.0.0` tag. Local document checks do not render diagrams, exercise live systems or establish performance gains. The examples use synthetic inputs.
