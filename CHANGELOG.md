@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0] - 2026-12-27
+
+Adds a synthetic case on digest-scoped quarantine after a candidate error or result mismatch. The chapter includes a local fixture and restart checks. Both indexes include the new case.
+
+### Part V — Many agents, one system
+
+21. [Quarantine a regressed approval by digest](chapters/21-approved-candidate-quarantine.md)
+
 ## [1.0.0] - 2026-12-25
 
 Initial release of 20 fieldnotes on operating a self-hosted multi-agent system. English and Korean indexes connect symptoms to chapters. Each chapter includes a diagnostic procedure, a diagram, a prevention checklist and an evidence table.
