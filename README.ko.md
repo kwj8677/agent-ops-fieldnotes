@@ -1,6 +1,6 @@
 # agent-ops-fieldnotes
 
-![MIT](https://img.shields.io/badge/license-MIT-blue) ![Chapters](https://img.shields.io/badge/chapters-20-brightgreen) ![Checks](https://img.shields.io/badge/checks-node%2022-informational)
+![MIT](https://img.shields.io/badge/license-MIT-blue) ![Chapters](https://img.shields.io/badge/chapters-21-brightgreen) ![Checks](https://img.shields.io/badge/checks-node%2022-informational)
 
 [English](README.md) · [증상 색인](#증상-색인) · [구조](#구조) · [근거 등급](#근거-등급)
 
@@ -8,7 +8,7 @@
 
 자체 호스팅 멀티에이전트 AI 시스템에서 겪은 장애를 정리했다. 각 장은 증상을 일으킨 판단을 추적하고 합성 데이터로 그 판단을 시험하는 방법을 제시한다.
 
-에이전트 하네스를 만드는 개발자와 SRE, 플랫폼 엔지니어를 위한 글이다. 전체 20장을 증상별로 찾거나 주제별로 읽을 수 있다.
+에이전트 하네스를 만드는 개발자와 SRE, 플랫폼 엔지니어를 위한 글이다. 전체 21장을 증상별로 찾거나 주제별로 읽을 수 있다.
 
 ## 증상 색인
 
@@ -34,6 +34,7 @@
 | 워커가 서로를 계속 깨운다 | 전달을 작업 배정으로 해석 | [18](chapters/18-multi-agent-wake-loop.md) |
 | 자동 수정이 다음 리뷰를 부른다 | 봇이 자기 이벤트를 수락 | [19](chapters/19-pr-bot-self-reply-loop.md) |
 | 취소 뒤 화면이 도착한다 | 늦은 결과의 세대 검사 누락 | [20](chapters/20-remote-job-queue-cancel-expiry.md) |
+| 승인된 후보가 재시작 뒤에도 같은 오류를 낸다 | 실패한 버전이 계속 후보로 남음 | [21](chapters/21-approved-candidate-quarantine.md) |
 
 ## 구조
 
@@ -47,7 +48,7 @@ flowchart TD
   C --> F["수집기 [Ch. 3, 11]"]
   F --> G["표준 이벤트 [Ch. 3]"]
   G --> H["저장소 [Ch. 12]"]
-  H --> I["검색과 재정렬 [Ch. 13, 14]"]
+  H --> I["읽기 경로 [Ch. 13, 14, 21]"]
   I --> A
   J["PR 검토와 배포 [Ch. 5, 19]"] --> A
 ```
@@ -86,6 +87,7 @@ flowchart TD
 - [18 · 에이전트가 서로를 계속 깨우는 문제](chapters/18-multi-agent-wake-loop.md) — 재호출 전에 점유 상태와 영수증을 확인한다.
 - [19 · PR 봇이 자기 수정에 다시 반응할 때](chapters/19-pr-bot-self-reply-loop.md) — 검토할 커밋을 고정하고 수정 횟수를 제한한다.
 - [20 · 원격 작업 큐의 취소와 만료](chapters/20-remote-job-queue-cancel-expiry.md) — 작업 취소와 화면 폐기를 따로 검증한다.
+- [21 · 실패한 승인 후보를 다이제스트로 격리](chapters/21-approved-candidate-quarantine.md) — 기준 경로를 유지하고 실패한 버전만 계속 차단한다.
 
 ## 읽는 법
 

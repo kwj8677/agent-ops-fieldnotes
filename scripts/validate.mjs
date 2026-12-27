@@ -68,13 +68,14 @@ visit('')
 const indexes = ['README.md', 'README.ko.md']
 for (const path of [...indexes, 'LICENSE', 'CHANGELOG.md', 'CONTRIBUTING.md',
   'SECURITY.md', 'docs/verification-levels.md', 'docs/chapter-template.md',
-  '.github/workflows/ci.yml', 'package.json', 'scripts/validate.mjs']) {
+  '.github/workflows/ci.yml', 'package.json', 'scripts/validate.mjs',
+  'fixtures/approved-candidate.mjs', 'fixtures/approved-candidate.test.mjs']) {
   check('required', files.has(path), 'missing ' + path)
 }
 check('required', files.get('LICENSE')?.includes('MIT License'), 'missing MIT License text')
 
 const chapters = new Map()
-const expected = Array.from({ length: 20 }, (_, i) => String(i + 1).padStart(2, '0'))
+const expected = Array.from({ length: 21 }, (_, i) => String(i + 1).padStart(2, '0'))
 const headings = ['The symptom', 'What was happening', 'How to tell it is this',
   'The fix pattern', 'Prevention checklist', 'Verification and limits', 'Related chapters']
 
@@ -94,11 +95,12 @@ for (const [path, body] of files) {
     requireField(new RegExp('^' + field + ': +"[^"\\n]+"$', 'm').test(meta), field)
   }
   requireField(new RegExp('^chapter: ' + Number(number) + '$', 'm').test(meta), 'number')
-  const partIndex = [3, 6, 10, 14, 20].findIndex(end => +number <= end)
+  const partIndex = [3, 6, 10, 14, 21].findIndex(end => +number <= end)
   const part = ['I', 'II', 'III', 'IV', 'V'][partIndex]
   requireField(meta.split('\n').includes('part: "' + part + '"'), 'part')
   requireField(/^tags: \["[^"\n]+"(?:, *"[^"\n]+")*\]$/m.test(meta), 'tags')
-  requireField(/^status: "generalized-from-production"$/m.test(meta), 'status value')
+  const synthetic = /^status: "synthetic-case"$/m.test(meta)
+  requireField(synthetic || /^status: "generalized-from-production"$/m.test(meta), 'status value')
   const content = prose(body)
   const opening = content.replace(/^---\n[\s\S]*?\n---\n/, '').split(/^## /m)[0].trim()
   requireField(opening.length > 0 && opening.split(/\n\s*\n/).length <= 2, 'introduction')
@@ -109,7 +111,9 @@ for (const [path, body] of files) {
   const bytes = Buffer.byteLength(body)
   requireField(bytes >= 11000 && bytes <= 18000, 'chapter size')
   requireField(/^\x60{3}(?:pseudo|bash|python|js|javascript|mjs|node)\n[\s\S]+?^\x60{3}$/m.test(body), 'example')
-  for (const level of ['Observed', 'Generalized', 'Not measured']) {
+  const evidence = ['Generalized', 'Not measured']
+  if (!synthetic) evidence.push('Observed')
+  for (const level of evidence) {
     requireField(sections[5]?.includes('| ' + level + ' |'), 'missing ' + level)
   }
   requireField(/^\x60{3}mermaid\n[\s\S]+?^\x60{3}$/m.test(body), 'diagram')
@@ -178,7 +182,9 @@ for (const [path, { source }] of docs) {
       const meta = files.get(target)?.split('\n---')[0] ?? ''
       const title = /^title: "(.+)"$/m.exec(meta)?.[1]
       const part = /^part: "(.+)"$/m.exec(meta)?.[1]
-      const entry = entries[i] ?? ''
+      const entry = (path === 'CHANGELOG.md'
+        ? entries.find(line => line.startsWith(Number(n) + '. ['))
+        : entries[i]) ?? ''
       const label = entry.split('](')[0].split('[')[1]
       const heading = source.slice(0, source.indexOf(entry)).split(/\n#{2,3} Part /).at(-1).split(' ')[0]
       const correctTitle = path === 'CHANGELOG.md'

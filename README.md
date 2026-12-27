@@ -1,6 +1,6 @@
 # agent-ops-fieldnotes
 
-![MIT](https://img.shields.io/badge/license-MIT-blue) ![Chapters](https://img.shields.io/badge/chapters-20-brightgreen) ![Checks](https://img.shields.io/badge/checks-node%2022-informational)
+![MIT](https://img.shields.io/badge/license-MIT-blue) ![Chapters](https://img.shields.io/badge/chapters-21-brightgreen) ![Checks](https://img.shields.io/badge/checks-node%2022-informational)
 
 [한국어](README.ko.md) · [Symptom index](#symptom-index) · [Architecture](#architecture) · [Evidence levels](#evidence-levels)
 
@@ -8,7 +8,7 @@ When a worker goes silent, how do you know whether repeating its last action is 
 
 These fieldnotes draw on incidents running a self-hosted multi-agent AI system. Each chapter follows a symptom back to a specific decision and gives a way to test that decision with synthetic data.
 
-The 20 chapters are for developers building agent harnesses, site reliability engineers and platform teams. Start with the symptom index or read by part.
+The 21 chapters are for developers building agent harnesses, site reliability engineers and platform teams. Start with the symptom index or read by part.
 
 ## Symptom index
 
@@ -34,6 +34,7 @@ The 20 chapters are for developers building agent harnesses, site reliability en
 | Workers keep waking each other | Delivery doubles as assignment | [18](chapters/18-multi-agent-wake-loop.md) |
 | Each repair starts another review | The bot accepts its own events | [19](chapters/19-pr-bot-self-reply-loop.md) |
 | A frame appears after cancellation | Late results bypass generation checks | [20](chapters/20-remote-job-queue-cancel-expiry.md) |
+| An approved candidate fails again after restart | Its exact version stayed eligible | [21](chapters/21-approved-candidate-quarantine.md) |
 
 ## Architecture
 
@@ -47,7 +48,7 @@ flowchart TD
   C --> F["Collectors [Ch. 3, 11]"]
   F --> G["Canonical event [Ch. 3]"]
   G --> H["Store [Ch. 12]"]
-  H --> I["Search and reranking [Ch. 13, 14]"]
+  H --> I["Read paths [Ch. 13, 14, 21]"]
   I --> A
   J["PR and deployment loop [Ch. 5, 19]"] --> A
 ```
@@ -86,6 +87,7 @@ flowchart TD
 - [18 · The multi-agent wake loop](chapters/18-multi-agent-wake-loop.md) — Read claims and receipts before another wake.
 - [19 · The PR bot self-reply loop](chapters/19-pr-bot-self-reply-loop.md) — Pin review to a revision and bound repairs.
 - [20 · Remote job queue cancellation and expiry](chapters/20-remote-job-queue-cancel-expiry.md) — Test job cancellation and frame disposal independently.
+- [21 · Quarantine a regressed approval by digest](chapters/21-approved-candidate-quarantine.md) — Keep the baseline available and retain a veto for the failing version.
 
 ## How to read this
 
