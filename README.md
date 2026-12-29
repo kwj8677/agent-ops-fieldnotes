@@ -1,6 +1,6 @@
 # agent-ops-fieldnotes
 
-![MIT](https://img.shields.io/badge/license-MIT-blue) ![Chapters](https://img.shields.io/badge/chapters-21-brightgreen) ![Checks](https://img.shields.io/badge/checks-node%2022-informational)
+![MIT](https://img.shields.io/badge/license-MIT-blue) ![Chapters](https://img.shields.io/badge/chapters-22-brightgreen) ![Checks](https://img.shields.io/badge/checks-node%2022-informational)
 
 [한국어](README.ko.md) · [Symptom index](#symptom-index) · [Architecture](#architecture) · [Evidence levels](#evidence-levels)
 
@@ -8,7 +8,7 @@ When a worker goes silent, how do you know whether repeating its last action is 
 
 These fieldnotes draw on incidents running a self-hosted multi-agent AI system. Each chapter follows a symptom back to a specific decision and gives a way to test that decision with synthetic data.
 
-The 21 chapters are for developers building agent harnesses, site reliability engineers and platform teams. Start with the symptom index or read by part.
+The 22 chapters are for developers building agent harnesses, site reliability engineers and platform teams. Start with the symptom index or read by part.
 
 ## Symptom index
 
@@ -35,6 +35,7 @@ The 21 chapters are for developers building agent harnesses, site reliability en
 | Each repair starts another review | The bot accepts its own events | [19](chapters/19-pr-bot-self-reply-loop.md) |
 | A frame appears after cancellation | Late results bypass generation checks | [20](chapters/20-remote-job-queue-cancel-expiry.md) |
 | An approved candidate fails again after restart | Its exact version stayed eligible | [21](chapters/21-approved-candidate-quarantine.md) |
+| A planned restart leaves no stop receipt | Continuation needs evidence tied to the original session | [22](chapters/22-bounded-restart-reconciliation.md) |
 
 ## Architecture
 
@@ -88,6 +89,7 @@ flowchart TD
 - [19 · The PR bot self-reply loop](chapters/19-pr-bot-self-reply-loop.md) — Pin review to a revision and bound repairs.
 - [20 · Remote job queue cancellation and expiry](chapters/20-remote-job-queue-cancel-expiry.md) — Test job cancellation and frame disposal independently.
 - [21 · Quarantine a regressed approval by digest](chapters/21-approved-candidate-quarantine.md) — Keep the baseline available and retain a veto for the failing version.
+- [22 · Reconcile a missing restart receipt before resuming](chapters/22-bounded-restart-reconciliation.md) — Match recovered evidence, remaining budget and continuation admission.
 
 ## How to read this
 
@@ -110,6 +112,26 @@ Start with the closest symptom. Follow the diagnostic steps before trying a fix.
 2. Reproduce the interruption on a disposable fixture.
 3. Run the proposed decision in read-only mode and examine disagreements.
 4. Test rollback and define a stop condition before enabling writes.
+
+## Run the restart decision demo
+
+Run from the repository root with Node 22. The first snapshot has matching recovery evidence. The second changes the observed session.
+
+```bash
+node --input-type=module <<'JS'
+import { decideRestart } from './fixtures/restart-reconciliation.mjs'
+const current = { job: 'catalog', session: 'draft', ownerEpoch: 'epoch-a', checkpoint: 'page-four', revision: 'rev-two' }
+const intent = { ...current, id: 'planned-a', reason: 'planned_restart' }
+const recovery = { ...current, intentId: intent.id, reason: intent.reason, kind: 'recovered_stop',
+  outcome: 'paused', settled: true, durable: true, authoritative: true }
+const snapshot = { current, intent, recovery, stopReceipt: null, completion: null, cancelled: false,
+  effects: 'reconciled', budget: { used: 4, limit: 12 }, admission: { claimed: false, attempts: 0 } }
+console.log(decideRestart(snapshot))
+console.log(decideRestart({ ...snapshot, recovery: { ...recovery, session: 'older-draft' } }))
+JS
+```
+
+Expect `ELIGIBLE_TO_CLAIM` with eight units remaining, then `HOLD`. The demo has no runtime actions.
 
 ## Contributing
 

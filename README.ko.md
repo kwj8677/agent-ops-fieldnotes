@@ -1,6 +1,6 @@
 # agent-ops-fieldnotes
 
-![MIT](https://img.shields.io/badge/license-MIT-blue) ![Chapters](https://img.shields.io/badge/chapters-21-brightgreen) ![Checks](https://img.shields.io/badge/checks-node%2022-informational)
+![MIT](https://img.shields.io/badge/license-MIT-blue) ![Chapters](https://img.shields.io/badge/chapters-22-brightgreen) ![Checks](https://img.shields.io/badge/checks-node%2022-informational)
 
 [English](README.md) · [증상 색인](#증상-색인) · [구조](#구조) · [근거 등급](#근거-등급)
 
@@ -8,7 +8,7 @@
 
 자체 호스팅 멀티에이전트 AI 시스템에서 겪은 장애를 정리했다. 각 장은 증상을 일으킨 판단을 추적하고 합성 데이터로 그 판단을 시험하는 방법을 제시한다.
 
-에이전트 하네스를 만드는 개발자와 SRE, 플랫폼 엔지니어를 위한 글이다. 전체 21장을 증상별로 찾거나 주제별로 읽을 수 있다.
+에이전트 하네스를 만드는 개발자와 SRE, 플랫폼 엔지니어를 위한 글이다. 전체 22장을 증상별로 찾거나 주제별로 읽을 수 있다.
 
 ## 증상 색인
 
@@ -35,6 +35,7 @@
 | 자동 수정이 다음 리뷰를 부른다 | 봇이 자기 이벤트를 수락 | [19](chapters/19-pr-bot-self-reply-loop.md) |
 | 취소 뒤 화면이 도착한다 | 늦은 결과의 세대 검사 누락 | [20](chapters/20-remote-job-queue-cancel-expiry.md) |
 | 승인된 후보가 재시작 뒤에도 같은 오류를 낸다 | 실패한 버전이 계속 후보로 남음 | [21](chapters/21-approved-candidate-quarantine.md) |
+| 재시작 뒤 중지 영수증이 없다 | 같은 세션을 이어갈 근거가 필요함 | [22](chapters/22-bounded-restart-reconciliation.md) |
 
 ## 구조
 
@@ -88,6 +89,7 @@ flowchart TD
 - [19 · PR 봇이 자기 수정에 다시 반응할 때](chapters/19-pr-bot-self-reply-loop.md) — 검토할 커밋을 고정하고 수정 횟수를 제한한다.
 - [20 · 원격 작업 큐의 취소와 만료](chapters/20-remote-job-queue-cancel-expiry.md) — 작업 취소와 화면 폐기를 따로 검증한다.
 - [21 · 실패한 승인 후보를 다이제스트로 격리](chapters/21-approved-candidate-quarantine.md) — 기준 경로를 유지하고 실패한 버전만 계속 차단한다.
+- [22 · 중지 영수증 없이 재시작된 세션의 재개 판정](chapters/22-bounded-restart-reconciliation.md) — 복구 관측, 남은 예산, 재개 시도 기록을 대조한다.
 
 ## 읽는 법
 
@@ -112,6 +114,8 @@ flowchart TD
 4. 복구 절차를 시험하고 중단 조건을 정한 뒤 쓰기를 켠다.
 
 ## 기여
+
+[재개 판정 데모](README.md#run-the-restart-decision-demo)에서 합성 복구 기록으로 재개 시도를 검토할 수 있는 경우와 보류하는 경우를 확인한다.
 
 Node 22에서 `npm test`를 실행한다. [기여 안내](CONTRIBUTING.md)와 [제보 안내](SECURITY.md)를 참고한다.
 

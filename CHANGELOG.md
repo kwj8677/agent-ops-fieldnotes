@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0] - 2026-12-29
+
+Adds a synthetic case and runnable decision demo for reconciling a missing stop receipt with a bounded continuation attempt. The fixture checks matching recovery evidence and leaves independent acceptance open for a recorded completion. Both indexes include the new case.
+
+### Part V — Many agents, one system
+
+22. [Reconcile a missing restart receipt before resuming](chapters/22-bounded-restart-reconciliation.md)
+
 ## [1.1.0] - 2026-12-27
 
 Adds a synthetic case on digest-scoped quarantine after a candidate error or result mismatch. The chapter includes a local fixture and restart checks. Both indexes include the new case.
