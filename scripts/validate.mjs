@@ -69,13 +69,14 @@ const indexes = ['README.md', 'README.ko.md']
 for (const path of [...indexes, 'LICENSE', 'CHANGELOG.md', 'CONTRIBUTING.md',
   'SECURITY.md', 'docs/verification-levels.md', 'docs/chapter-template.md',
   '.github/workflows/ci.yml', 'package.json', 'scripts/validate.mjs',
-  'fixtures/approved-candidate.mjs', 'fixtures/approved-candidate.test.mjs']) {
+  'fixtures/approved-candidate.mjs', 'fixtures/approved-candidate.test.mjs',
+  'fixtures/restart-reconciliation.mjs', 'fixtures/restart-reconciliation.test.mjs']) {
   check('required', files.has(path), 'missing ' + path)
 }
 check('required', files.get('LICENSE')?.includes('MIT License'), 'missing MIT License text')
 
 const chapters = new Map()
-const expected = Array.from({ length: 21 }, (_, i) => String(i + 1).padStart(2, '0'))
+const expected = Array.from({ length: 22 }, (_, i) => String(i + 1).padStart(2, '0'))
 const headings = ['The symptom', 'What was happening', 'How to tell it is this',
   'The fix pattern', 'Prevention checklist', 'Verification and limits', 'Related chapters']
 
@@ -95,7 +96,7 @@ for (const [path, body] of files) {
     requireField(new RegExp('^' + field + ': +"[^"\\n]+"$', 'm').test(meta), field)
   }
   requireField(new RegExp('^chapter: ' + Number(number) + '$', 'm').test(meta), 'number')
-  const partIndex = [3, 6, 10, 14, 21].findIndex(end => +number <= end)
+  const partIndex = [3, 6, 10, 14, 22].findIndex(end => +number <= end)
   const part = ['I', 'II', 'III', 'IV', 'V'][partIndex]
   requireField(meta.split('\n').includes('part: "' + part + '"'), 'part')
   requireField(/^tags: \["[^"\n]+"(?:, *"[^"\n]+")*\]$/m.test(meta), 'tags')
