@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0]
+
+Adds a synthetic case for holding a before-and-after comparison when either observation window is incomplete. Comparable complete inputs report the direction of the observed failure rate. The demo covers a zero with a collection gap and two complete comparisons. The English and Korean indexes include the new case, and document checks run on Node 22 and 24.
+
+### Part V — Many agents, one system
+
+23. [Zero is not evidence of improvement](chapters/23-incomplete-observation-windows.md)
+
 ## [1.2.0] - 2026-12-29
 
 Adds a synthetic case and runnable decision demo for reconciling a missing stop receipt with a bounded continuation attempt. The fixture checks matching recovery evidence and leaves independent acceptance open for a recorded completion. Both indexes include the new case.

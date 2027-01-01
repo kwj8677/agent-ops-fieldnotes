@@ -1,6 +1,6 @@
 # agent-ops-fieldnotes
 
-![MIT](https://img.shields.io/badge/license-MIT-blue) ![Chapters](https://img.shields.io/badge/chapters-22-brightgreen) ![Checks](https://img.shields.io/badge/checks-node%2022-informational)
+![MIT](https://img.shields.io/badge/license-MIT-blue) ![Chapters](https://img.shields.io/badge/chapters-23-brightgreen) ![Checks](https://img.shields.io/badge/checks-node%2022%20%7C%2024-informational)
 
 [한국어](README.ko.md) · [Symptom index](#symptom-index) · [Architecture](#architecture) · [Evidence levels](#evidence-levels)
 
@@ -8,7 +8,7 @@ When a worker goes silent, how do you know whether repeating its last action is 
 
 These fieldnotes draw on incidents running a self-hosted multi-agent AI system. Each chapter follows a symptom back to a specific decision and gives a way to test that decision with synthetic data.
 
-The 22 chapters are for developers building agent harnesses, site reliability engineers and platform teams. Start with the symptom index or read by part.
+The 23 chapters are for developers building agent harnesses, site reliability engineers and platform teams. Start with the symptom index or read by part.
 
 ## Symptom index
 
@@ -36,6 +36,7 @@ The 22 chapters are for developers building agent harnesses, site reliability en
 | A frame appears after cancellation | Late results bypass generation checks | [20](chapters/20-remote-job-queue-cancel-expiry.md) |
 | An approved candidate fails again after restart | Its exact version stayed eligible | [21](chapters/21-approved-candidate-quarantine.md) |
 | A planned restart leaves no stop receipt | Continuation needs evidence tied to the original session | [22](chapters/22-bounded-restart-reconciliation.md) |
+| A reported failure rate drops to zero | One or more sources have incomplete coverage | [23](chapters/23-incomplete-observation-windows.md) |
 
 ## Architecture
 
@@ -90,6 +91,7 @@ flowchart TD
 - [20 · Remote job queue cancellation and expiry](chapters/20-remote-job-queue-cancel-expiry.md) — Test job cancellation and frame disposal independently.
 - [21 · Quarantine a regressed approval by digest](chapters/21-approved-candidate-quarantine.md) — Keep the baseline available and retain a veto for the failing version.
 - [22 · Reconcile a missing restart receipt before resuming](chapters/22-bounded-restart-reconciliation.md) — Match recovered evidence, remaining budget and continuation admission.
+- [23 · Zero is not evidence of improvement](chapters/23-incomplete-observation-windows.md) — Hold the comparison when a collection gap hides outcomes.
 
 ## How to read this
 
@@ -133,9 +135,17 @@ JS
 
 Expect `ELIGIBLE_TO_CLAIM` with eight units remaining, then `HOLD`. The demo has no runtime actions.
 
+## Run the observation-window demo
+
+Compare three candidates against the same complete 8/100 baseline. Expect `HOLD` for the gap and `LOWER_OBSERVED_RATE` for 2/100 and 0/100 against 8/100.
+
+```bash
+npm run demo:observation-windows
+```
+
 ## Contributing
 
-Run `npm test` with Node 22. See the [contribution guide](CONTRIBUTING.md) and [reporting policy](SECURITY.md).
+Run `npm test` with Node 22 or 24. See the [contribution guide](CONTRIBUTING.md) and [reporting policy](SECURITY.md).
 
 ## License
 
